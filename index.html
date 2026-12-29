@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<!-- ================= STEP 1: PASTE YOUR PUBLISHABLE KEY HERE ================= -->
+<!-- It starts with sb_publishable_ and is safe to be public. NEVER put the sb_secret_ key in this file. -->
+<meta name="supabase-key" content="PASTE-YOUR-PUBLISHABLE-KEY-HERE">
+<!-- =========================== That is the only change =========================== -->
+
+<meta name="supabase-url" content="https://vxnekqgmumbcjbpcbzqx.supabase.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://vxnekqgmumbcjbpcbzqx.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>PHONE TRACE</title>
+<style>
+:root{--ink:#0a0f1c;--panel:#111929;--raised:#19243a;--line:#2a3852;--text:#e6ebf5;--muted:#9fadc6;--blue:#5aa7ff;--violet:#b3a0ff;--good:#5fd6a4;--warn:#f2c265;--bad:#ff8f8f}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1{font-size:1.6rem;line-height:1.25;overflow-wrap:anywhere}
+h1:focus{outline:none}
+h2{font-size:1.05rem}h3{font-size:1rem;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1rem}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.4rem;padding-block:.8rem}
+.logo{font-weight:650;letter-spacing:.04em;color:var(--text);text-decoration:none}.logo b{color:var(--blue);font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.92rem}
+nav a{color:var(--muted);text-decoration:none;padding:.3rem 0}nav a:hover,nav a[aria-current]{color:var(--text)}
+.end{margin-left:auto;display:flex;align-items:center;gap:.8rem;font-size:.9rem}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem;padding-block:2rem 4rem!important}
+.narrow{max-width:27rem;margin-inline:auto;width:100%}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:.75rem;padding:1.25rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-content:start}
+.item{border:1px solid var(--line);border-radius:.5rem;padding:1rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}.between{justify-content:space-between}
+.two{display:grid;gap:1.4rem;align-items:start}
+@media(min-width:60rem){.two{grid-template-columns:repeat(2,minmax(0,1fr))}.main-side{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem}
+.muted{color:var(--muted)}.small{font-size:.875rem}.good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.mono{font-family:ui-monospace,Consolas,monospace}.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+form{display:grid;gap:1rem}
+label{display:block;font-size:.9rem;font-weight:550;margin-bottom:.35rem}
+label.check{display:flex;gap:.7rem;font-weight:400;margin:0}label.check input{width:1.2rem;height:1.2rem;flex:none}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:2.75rem;font:inherit;color:var(--text);background:var(--ink);border:1px solid #5a6b8a;border-radius:.5rem;padding:.5rem .75rem}
+.hint{font-size:.8rem;color:var(--muted);margin-top:.3rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.5rem;padding:.4rem .95rem;border:1px solid var(--line);border-radius:.5rem;background:var(--raised);color:var(--text);font:550 .9rem/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--blue)}.btn:disabled{opacity:.6}
+.primary{background:var(--blue);border-color:transparent;color:#06101f}.primary:hover{background:#82bcff}
+.danger{background:none;border-color:var(--bad);color:var(--bad)}
+.badge{font-size:.76rem;border:1px solid;border-radius:.35rem;padding:.05rem .45rem;white-space:nowrap}
+summary{cursor:pointer;color:var(--blue);font-size:.9rem}details[open]>summary{margin-bottom:1rem}
+.facts{display:grid;gap:.6rem 1.4rem;font-size:.9rem}.facts dt{color:var(--muted)}.facts dd{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+@media(min-width:40rem){.facts{grid-template-columns:max-content minmax(0,1fr)}}
+.list{list-style:none;padding:0;display:grid;gap:.8rem}
+.tabs{display:flex;gap:.2rem;overflow-x:auto;border-bottom:1px solid var(--line)}.tabs a{padding:.55rem .8rem;border-bottom:2px solid transparent}.tabs a[aria-current]{border-color:var(--blue)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:38rem;font-size:.9rem;text-align:left}td,th{padding:.5rem 1rem .5rem 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:550}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:1rem}.stats dd{font-size:1.5rem;font-weight:650}.stats dt{font-size:.875rem;color:var(--muted)}
+.hero{max-width:42rem;display:grid;gap:1.1rem;padding-block:2.5rem 1.5rem}.hero h1{font-size:clamp(2rem,6vw,3rem);letter-spacing:-.02em;text-wrap:balance}
+.features{display:grid;gap:1.6rem 2.2rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}.features>div{border-top:1px solid var(--line);padding-top:.9rem}
+.graph{position:relative;overflow:auto;height:28rem;border:1px solid var(--line);border-radius:.5rem;background:var(--ink)}
+.graph svg{position:absolute;inset:0;pointer-events:none}
+.node{position:absolute;width:12rem;background:var(--raised);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .75rem;font-size:.875rem;overflow-wrap:anywhere;user-select:none}
+.node.move{cursor:grab;touch-action:none}.node span{display:block;font-size:.76rem;color:var(--blue)}
+.paper{background:#fff;color:#18202e;color-scheme:light;border-radius:.5rem;padding:2rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;font-size:.9rem}
+.paper h1{font-size:1.4rem}.paper h2{margin-top:1rem;border-bottom:1px solid #b8c3d6;padding-bottom:.25rem}.paper h3{color:#1d5fae}.paper .facts dt{color:#55617a}.paper .rec{display:grid;gap:.4rem;margin-bottom:.8rem;break-inside:avoid}.paper .brand{color:#1d5fae;font-weight:650}.paper .note{background:#eef3fa;padding:.8rem}
+@media print{body{background:#fff}header,.noprint,.tabs{display:none!important}main{padding:0!important;display:block}.paper{padding:0;border-radius:0}.paper .facts{grid-template-columns:9rem minmax(0,1fr)}h2,h3{break-after:avoid}@page{margin:18mm}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.19/bundle/libphonenumber-max.js" integrity="sha384-kZp7CTAbENQTFlFw7blpEJRTsztYe073wTY+A1fSL5/pcM+43HVcHWTkxTyayLsx" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="app"><p style="padding:2rem">Loading...</p></div>
+<noscript><p style="padding:2rem">PHONE TRACE needs JavaScript.</p></noscript>
+<script>
+"use strict";
+// PHONE TRACE, single-file version. Every access rule is enforced by the database,
+// so nothing in this public file can be edited to gain access.
+(() => {
+const app = document.getElementById("app");
+const meta = (n) => document.querySelector(`meta[name="${n}"]`).content.trim();
+const URL_ = meta("supabase-url"), KEY = meta("supabase-key"), BASE = location.origin + location.pathname;
+
+// ------------------------------------------------------------ page helpers
+// Text is always added as text, never as HTML, so case content cannot run as code.
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "value" && tag !== "option") el.value = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) el.append(kid);
+  return el;
+}
+const p = (c, ...k) => h("p", { class: c }, ...k);
+const a = (href, text, c) => h("a", { href, class: c }, text);
+const card = (title, ...k) => h("section", { class: "card" }, title && h("h2", {}, title), ...k);
+const more = (title, ...k) => h("details", {}, h("summary", {}, title), ...k);
+const facts = (rows) => h("dl", { class: "facts" }, rows.filter(Boolean).map(([k, v]) => [h("dt", {}, k), h("dd", {}, v || "Not available")]));
+const utc = (s) => (s ? new Date(s).toISOString().slice(0, 16).replace("T", " ") + " UTC" : "Not available");
+const TONE = { corroborated: "good", verified_fact: "good", confirmed: "good", approved: "good", open: "good", disputed: "bad", rejected: "bad", suspended: "bad", allegation: "warn", pending: "warn", pending_verification: "warn", reported: "warn" };
+const badge = (v, text) => h("span", { class: "badge " + (TONE[v] || "muted") }, text);
+const link = (u) => (/^https?:\/\//i.test(u) ? h("a", { href: u, target: "_blank", rel: "noopener noreferrer nofollow", class: "small pre" }, u) : h("span", { class: "small pre" }, u));
+const logo = () => h("a", { href: "#/", class: "logo" }, "PHONE ", h("b", {}, "TRACE"));
+
+const CASE = { open: "Open", under_review: "Under review", pending_verification: "Pending verification", closed: "Closed" };
+const CLAIM = { verified_fact: "Verified fact", observation: "Public-source observation", allegation: "Unverified allegation", hypothesis: "Inference or hypothesis", unconfirmed: "Could not be confirmed" };
+const REVIEW = { unreviewed: "Unreviewed", corroborated: "Corroborated", disputed: "Disputed", unavailable: "Unavailable", archived: "Archived" };
+const CATEGORY = { business_directory: "Business website or directory", organization_page: "Organization contact page", public_advertisement: "Public advertisement", scam_warning: "Scam warning or complaint page", indexed_web_page: "Publicly indexed web page", other_public: "Other public source" };
+const REL = { confirmed: "Confirmed", reported: "Reported", hypothetical: "Hypothetical" };
+const KIND = { phone_number: "Phone number", organization: "Organization", website: "Website", case: "Case", finding: "Finding", evidence: "Evidence" };
+const DISCLAIMER = "Technical number metadata is not proof of subscriber identity, criminal activity, or current physical location.";
+
+let nextId = 0;
+function field(f) {
+  if (f.type === "hidden") return h("input", { type: "hidden", name: f.name, value: f.value });
+  const id = "f" + ++nextId, common = { id, name: f.name, required: f.required, minlength: f.min, maxlength: f.max, placeholder: f.placeholder, autocomplete: f.auto };
+  if (f.type === "check") return h("label", { class: "check" }, h("input", { type: "checkbox", name: f.name, required: f.required }), h("span", {}, f.label));
+  let input;
+  if (f.options) {
+    const list = Array.isArray(f.options) ? f.options : Object.entries(f.options);
+    input = h("select", common, f.empty != null && h("option", { value: "" }, f.empty), list.map(([v, t]) => h("option", { value: v }, t)));
+    if (f.value != null) input.value = f.value;
+  } else if (f.type === "area") input = h("textarea", { ...common, rows: f.rows || 3, value: f.value });
+  else input = h("input", { ...common, type: f.type || "text", value: f.value });
+  return h("div", {}, h("label", { for: id }, f.label), input, f.hint && p("hint", f.hint));
+}
+/** opts: confirm (question asked first), danger, plain, reset, refresh (redraw the page after success) */
+function form(fields, submit, action, opts = {}) {
+  const status = h("p", { role: "status", class: "small" });
+  const btn = h("button", { class: "btn " + (opts.danger ? "danger" : opts.plain ? "" : "primary") }, submit);
+  const bar = h("div", { class: "row" }, btn);
+  let sure = false;
+  const el = h("form", {
+    onsubmit: async (e) => {
+      e.preventDefault();
+      if (opts.confirm && !sure) {
+        sure = true;
+        bar.replaceChildren(h("span", { class: "small" }, opts.confirm), h("button", { class: "btn danger" }, "Yes, continue"),
+          h("button", { type: "button", class: "btn", onclick: () => { sure = false; bar.replaceChildren(btn); } }, "Cancel"));
+        return;
+      }
+      sure = false; bar.replaceChildren(btn); btn.disabled = true; btn.textContent = "Working..."; status.textContent = "";
+      try {
+        const values = {};
+        for (const [k, v] of new FormData(el)) values[k] = k.includes("password") ? v : v.trim();
+        const message = await action(values);
+        if (opts.reset) el.reset();
+        if (opts.refresh) return render(message);
+        status.className = "small good"; status.textContent = message || "";
+      } catch (err) {
+        status.className = "small bad"; status.textContent = err.friendly || "Something went wrong. Please try again.";
+        if (!err.friendly) console.error(err);
+      } finally { btn.disabled = false; btn.textContent = submit; }
+    },
+  }, fields.map(field), bar, status);
+  return el;
+}
+const stop = (message) => Object.assign(new Error(message), { friendly: message });
+const need = (v, label, min = 1) => { if ((v || "").length < min) throw stop(min > 1 ? `${label} needs at least ${min} characters.` : `${label} is required.`); return v; };
+function webUrl(v) {
+  try { const u = new URL(v); if (/^https?:$/.test(u.protocol) && !u.username && !u.password) return v; } catch {}
+  throw stop("Enter a full web address starting with https://");
+}
+function utcTime(v) {
+  if (!v) return new Date().toISOString();
+  const d = new Date(v + "Z");
+  if (isNaN(d) || d > Date.now() + 60000) throw stop("The time must be valid and not in the future.");
+  return d.toISOString();
+}
+const localUtc = (s) => new Date(s).toISOString().slice(0, 16);
+
+// ------------------------------------------------------------ database helpers
+let db;
+async function run(query) {
+  const { data, error, count } = await query;
+  if (!error) return count ?? data;
+  const m = error.message || "";
+  if (error.code === "42501") throw stop("You do not have permission to do that, or the case is closed.");
+  if (error.code === "23505") throw stop("That record already exists.");
+  if (m.includes("fact_needs_corroboration")) throw stop("Mark the finding as corroborated before calling it a verified fact.");
+  if (m.includes("must_cite_support")) throw stop("Choose a finding or evidence item that supports this relationship.");
+  if (error.code === "P0001") throw stop(m);
+  if (/fetch|network/i.test(m)) throw stop("Could not reach the database. Check your internet connection.");
+  console.error("Database error", error.code);
+  throw stop("Something went wrong. Nothing was saved.");
+}
+/** A forbidden change touches zero rows instead of failing, so count them. */
+async function change(query, message) {
+  if (!(await run(query.select("id"))).length) throw stop("You do not have permission to do that, or the case is closed.");
+  return message;
+}
+const log = (event, case_id, note) => run(db.rpc("record_event", { event, case_id: case_id || null, note: note || null }));
+
+const NOUN = { profiles: "an account", investigator_applications: "an application", investigations: "the case", investigation_members: "a collaborator", investigation_subjects: "a subject", findings: "a finding", evidence: "evidence", evidence_reviews: "an evidence review", graph_nodes: "a graph item", graph_relationships: "a relationship", platform_settings: "platform settings" };
+const VERB = { insert: "added", update: "changed", delete: "removed" };
+const EVENT = { login: "signed in", logout: "signed out", password_changed: "changed their password", mfa_enabled: "turned on two-factor sign-in", mfa_disabled: "turned off two-factor sign-in", phone_analysis: "analyzed a phone number", report_exported: "exported a report", evidence_opened: "opened an evidence file" };
+function describe(e) {
+  if (e.entity_type === "event") return EVENT[e.action] || e.action;
+  const d = e.details || {};
+  const cols = Array.isArray(d.changed) ? [...new Set(d.changed.map((c) => (c.startsWith("pos_") ? "position" : c.replaceAll("_", " "))))].join(", ") : "";
+  return `${VERB[e.action] || e.action} ${NOUN[e.entity_type] || e.entity_type}` + (d.status_to ? `: status ${d.status_from} to ${d.status_to}` : cols ? `: ${cols}` : "") + (d.role_to ? `, role ${d.role_from} to ${d.role_to}` : "");
+}
+
+// ------------------------------------------------------------ signed-out pages
+const narrow = (title, intro, ...k) => ({ title, body: h("div", { class: "narrow stack" }, logo(), h("div", { class: "card" }, h("h1", { tabindex: "-1" }, title), intro && p("small muted", intro), ...k)) });
+const PW = { label: "New password", name: "password", type: "password", auto: "new-password", required: true, min: 12, max: 72, hint: "At least 12 characters." };
+
+function landing() {
+  const items = [["Cases", "Private to the owner and the people they add, with a full activity history."], ["Number analysis", "Format, validity, country and number type from public numbering plans."], ["Public-source findings", "Every finding keeps its link, access time and how certain it is."], ["Evidence register", "Records are never silently overwritten. Corrections keep the earlier version."], ["Relationship graph", "Each connection must point to the record that supports it."], ["Reports", "Facts, observations, allegations and hypotheses stay clearly apart."]];
+  return { title: "", bare: true, body: h("div", { class: "stack" },
+    h("div", { class: "row between" }, logo(), a("#/login", "Sign in", "btn")),
+    h("section", { class: "hero" }, h("h1", { tabindex: "-1" }, "Phone investigations that hold up to review"),
+      p("muted", "A case workspace for approved investigators. Record public sources, protect evidence and show how you reached each conclusion."),
+      h("div", { class: "row" }, a("#/register", "Apply for access", "btn primary"), a("#/rules", "Acceptable use", "btn"))),
+    h("section", { class: "features" }, items.map(([t, b]) => h("div", {}, h("h2", {}, t), p("small muted", b)))),
+    card("What it will not do", p("small muted", "It does not reveal who owns a number, where they are, their ID number, family or home address. It does not use leaked data or private accounts."))) };
+}
+const rules = () => ({ title: "Acceptable use", body: h("div", { class: "stack", style: "max-width:42rem" }, h("h1", { tabindex: "-1" }, "Acceptable use and your data"),
+  p("muted", "Use PHONE TRACE for cybersecurity education and for investigations you are authorized to carry out, using public sources."),
+  h("h2", {}, "You may not"), h("ul", { class: "muted" }, ["Find, follow, harass or expose a private person.", "Record national ID numbers, family details, home addresses or private account details.", "Use leaked, stolen or breached data, or get around a login, paywall or CAPTCHA.", "Call someone a criminal because of a phone number or an unverified report."].map((t) => h("li", {}, t))),
+  h("h2", {}, "What we keep"), p("muted", "Your name, email, application and cases. Sign-ins, phone analyses, exports and changes are logged with your account and the time. Phone numbers and case content are kept out of the log. A case owner can permanently delete a closed case. The log of actions remains."),
+  p("muted", "Breaking these rules leads to suspension. Having an account is not legal authority to investigate anyone."), a("#/", "Back")) });
+
+const login = () => narrow("Sign in", null,
+  form([{ label: "Email", name: "email", type: "email", auto: "email", required: true }, { label: "Password", name: "password", type: "password", auto: "current-password", required: true }], "Sign in", async (v) => {
+    const { error } = await db.auth.signInWithPassword({ email: v.email, password: v.password });
+    if (error?.code === "email_not_confirmed") throw stop("Please confirm your email first. The link is in your inbox.");
+    if (error?.status === 429) throw stop("Too many attempts. Please wait a while and try again.");
+    if (error?.status === 400) throw stop("The email or password is not correct.");
+    if (error) throw stop("Could not sign in. Check your connection and that the publishable key in the file is correct.");
+    await log("login").catch(() => {});
+    go("#/home");
+  }),
+  h("div", { class: "row between small" }, a("#/forgot", "Forgot password?"), a("#/register", "Create an account")));
+
+const register = () => narrow("Create an account", "After confirming your email you can apply for investigator access. An administrator reviews each application.",
+  form([{ label: "Full name", name: "name", auto: "name", required: true, min: 2, max: 80 }, { label: "Email", name: "email", type: "email", auto: "email", required: true }, { ...PW, label: "Password" },
+    { type: "check", name: "agree", required: true, label: h("span", {}, "I agree to the ", a("#/rules", "acceptable-use rules"), ".") }], "Create account", async (v) => {
+    need(v.name, "Full name", 2); need(v.password, "Password", 12);
+    const { error } = await db.auth.signUp({ email: v.email, password: v.password, options: { data: { display_name: v.name }, emailRedirectTo: BASE } });
+    if (error?.code === "weak_password") throw stop("Please choose a stronger password.");
+    if (error?.status === 429) throw stop("Too many emails were sent. Please try again in an hour.");
+    if (error && error.code !== "user_already_exists") throw stop("We could not create the account. The email service may only reach your Supabase team.");
+    return "Check your email and open the confirmation link. If you already have an account, sign in instead.";
+  }, { reset: true }), p("small", "Already have an account? ", a("#/login", "Sign in")));
+
+const forgot = () => narrow("Reset your password", "Open the emailed link in this same browser.",
+  form([{ label: "Email", name: "email", type: "email", auto: "email", required: true }], "Send reset link", async (v) => {
+    await db.auth.resetPasswordForEmail(v.email, { redirectTo: BASE });
+    return "If that email has an account, a reset link is on its way.";
+  }, { reset: true }), a("#/login", "Back to sign in", "small"));
+
+const reset = () => narrow("Choose a new password", "You will be signed out everywhere afterwards.", form([PW], "Save password", async (v) => {
+  need(v.password, "Password", 12);
+  await newPassword(v.password);
+  recovering = false;
+  await db.auth.signOut({ scope: "global" });
+  go("#/login");
+}));
+async function newPassword(password) {
+  const { error } = await db.auth.updateUser({ password });
+  if (error?.code === "same_password") throw stop("Choose a password you have not used here.");
+  if (error?.code === "weak_password") throw stop("Please choose a stronger password.");
+  if (error) throw stop("The password could not be changed.");
+  await log("password_changed").catch(() => {});
+}
+
+// ------------------------------------------------------------ account pages
+const codeField = { label: "6-digit code", name: "code", auto: "one-time-code", required: true, min: 6, max: 6 };
+async function checkCode(factorId, code) {
+  if (!/^\d{6}$/.test(code)) throw stop("Enter the 6-digit code.");
+  const { error } = await db.auth.mfa.challengeAndVerify({ factorId, code });
+  if (error) throw stop("That code is not correct. Try the newest one.");
+}
+const factor = async () => (await db.auth.mfa.listFactors()).data?.totp[0]?.id;
+const verify = () => narrow("Enter your code", "Open your authenticator app and type the 6-digit code for PHONE TRACE.",
+  form([codeField], "Continue", async (v) => { await checkCode(await factor(), v.code); go(recovering ? "#/reset" : "#/home"); }),
+  h("button", { class: "btn", onclick: signOut }, "Sign out"));
+
+async function pending(me) {
+  const [last] = await run(db.from("investigator_applications").select("*").eq("applicant_id", me.id).order("created_at", { ascending: false }).limit(1));
+  const waiting = last?.status === "pending";
+  return { title: "Investigator access", body: [
+    me.status === "suspended" && card("Your account is suspended", p("small muted", "You cannot open cases. Contact your administrator if you think this is a mistake.")),
+    me.status === "rejected" && card("Your application was not approved", p("small muted", "Contact your administrator if you want to apply again.")),
+    last && card("Your latest application", facts([["Status", badge(last.status, waiting ? "Waiting for review" : last.status)], ["Sent", utc(last.created_at)], ["Organization", last.organization], ["Reason", last.justification], last.review_note && ["Reviewer note", last.review_note]])),
+    me.status === "pending" && !waiting && (me.applications_open ? card("Apply", form([{ label: "Organization or university", name: "organization", required: true, min: 2, max: 160 }, { label: "Why do you need access?", name: "justification", type: "area", rows: 5, required: true, min: 30, max: 2000, hint: "Describe the authorized work or course. At least 30 characters." }], "Send application", async (v) => {
+      need(v.organization, "Organization", 2); need(v.justification, "Reason", 30);
+      await run(db.from("investigator_applications").insert(v)); return "Application sent.";
+    }, { refresh: true })) : card("Applications are closed", p("small muted", "Please check back later."))),
+  ] };
+}
+
+function settings(me) {
+  const box = h("div", { class: "stack" });
+  const setup = () => box.replaceChildren(p("small muted", "Adds a code from an authenticator app, such as Google Authenticator, when you sign in. Strongly recommended for administrators."),
+    form([], "Set up", async () => {
+      for (const f of (await db.auth.mfa.listFactors()).data?.all || []) if (f.status === "unverified") await db.auth.mfa.unenroll({ factorId: f.id });
+      const { data, error } = await db.auth.mfa.enroll({ factorType: "totp", issuer: "PHONE TRACE" });
+      if (error) throw stop("Two-factor sign-in could not be started.");
+      box.replaceChildren(p("small", "Scan this with your authenticator app, then type the code it shows."),
+        h("img", { src: data.totp.qr_code, alt: "QR code for your authenticator app", width: 192, height: 192, style: "background:#fff;padding:.5rem;border-radius:.4rem" }),
+        p("small muted pre", "Cannot scan? Type this key: ", h("code", { class: "mono" }, data.totp.secret)),
+        form([codeField], "Turn on", async (v) => { await checkCode(data.id, v.code); await log("mfa_enabled"); return "Two-factor sign-in is on."; }, { refresh: true }));
+    }, { plain: true }));
+  if (me.mfa_enabled) box.append(p("small good", "On. You need your authenticator app to sign in."), form([codeField], "Turn off", async (v) => {
+    const id = await factor(); await checkCode(id, v.code);
+    if ((await db.auth.mfa.unenroll({ factorId: id })).error) throw stop("It could not be turned off.");
+    await log("mfa_disabled"); return "Two-factor sign-in is off.";
+  }, { danger: true, refresh: true }));
+  else setup();
+  return { title: "Settings", body: h("div", { class: "two" },
+    card("Profile", facts([["Email", me.email], ["Role", me.role], ["Status", me.status]]), form([{ label: "Name", name: "display_name", value: me.display_name, required: true, min: 2, max: 80 }], "Save name", (v) => change(db.from("profiles").update({ display_name: need(v.display_name, "Name", 2) }).eq("id", me.id), "Name saved."), { refresh: true })),
+    card("Password", form([{ label: "Current password", name: "current_password", type: "password", auto: "current-password", required: true }, PW], "Change password", async (v) => {
+      need(v.password, "Password", 12);
+      const probe = supabase.createClient(URL_, KEY, { auth: { persistSession: false, autoRefreshToken: false, storageKey: "pt-probe" } });
+      if ((await probe.auth.signInWithPassword({ email: me.email, password: v.current_password })).error) throw stop("Your current password is not correct.");
+      await probe.auth.signOut({ scope: "local" });
+      await newPassword(v.password); await db.auth.signOut({ scope: "others" });
+      return "Password changed. Other devices have been signed out.";
+    }, { reset: true })),
+    card("Two-factor sign-in", box)) };
+}
+async function signOut() { await log("logout").catch(() => {}); await db.auth.signOut({ scope: "local" }); go("#/login"); }
+
+// ------------------------------------------------------------ administrator pages
+function auditTable(events, accounts) {
+  const who = (id) => (id ? accounts.find((x) => x.id === id)?.email || "Deleted account" : "System");
+  if (!events.length) return p("small muted", "No events.");
+  return h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["Time", "Account", "Action"].map((t) => h("th", {}, t)))),
+    h("tbody", {}, events.map((e) => h("tr", {}, h("td", {}, utc(e.occurred_at)), h("td", {}, who(e.actor_id)), h("td", {}, describe(e), e.details?.purpose && p("muted", "Purpose: " + e.details.purpose)))))));
+}
+async function admin(me) {
+  const [m, accounts, events] = await Promise.all([run(db.rpc("admin_metrics")), run(db.rpc("admin_accounts")), run(db.from("audit_logs").select("*").is("investigation_id", null).order("occurred_at", { ascending: false }).limit(12))]);
+  const L = { pending_applications: "Applications waiting", approved_accounts: "Approved accounts", suspended_accounts: "Suspended accounts", open_cases: "Active cases", total_cases: "All cases" };
+  return { title: "Administration", note: "Totals only. Administrators cannot open case content.", body: [
+    !me.mfa_enabled && p("small warn", "This administrator account has no two-factor sign-in. ", a("#/settings", "Turn it on in Settings"), "."),
+    card(null, h("dl", { class: "stats" }, Object.entries(L).map(([k, t]) => h("div", {}, h("dt", {}, t), h("dd", {}, String(m[k]))))), m.pending_applications > 0 && h("div", {}, a("#/admin/applications", "Review applications", "btn primary"))),
+    card("New applications", p("small muted", me.applications_open ? "People can apply for investigator access." : "Nobody can apply right now."), form([], me.applications_open ? "Close applications" : "Open applications", async () => { await run(db.rpc("set_applications_open", { is_open: !me.applications_open })); return "Saved."; }, { plain: true, refresh: true })),
+    card("Recent account and security events", auditTable(events, accounts), a("#/admin/audit", "Open the full audit log", "small")),
+  ] };
+}
+async function adminApplications() {
+  const [apps, accounts] = await Promise.all([run(db.from("investigator_applications").select("*").order("created_at", { ascending: false }).limit(200)), run(db.rpc("admin_accounts"))]);
+  const who = (id) => accounts.find((x) => x.id === id) || {};
+  const info = (x) => [["Email", who(x.applicant_id).email], ["Organization", x.organization], ["Reason", x.justification], ["Sent", utc(x.created_at)]];
+  const waiting = apps.filter((x) => x.status === "pending" && who(x.applicant_id).status === "pending").reverse(), past = apps.filter((x) => x.status !== "pending");
+  return { title: "Applications", note: "Check who the person is and why they need access before approving.", body: [
+    card(`Waiting (${waiting.length})`, !waiting.length && p("small muted", "No applications are waiting."), waiting.map((x) => h("article", { class: "item" }, h("h3", {}, who(x.applicant_id).display_name || "Unnamed"), facts(info(x)),
+      form([{ label: "Decision", name: "decision", options: { approve: "Approve", reject: "Reject" }, empty: "Choose", required: true }, { label: "Note to applicant", name: "note", type: "area", max: 1000, hint: "Optional. The applicant can read this." }], "Save decision", async (v) => {
+        await run(db.rpc("review_application", { application_id: x.id, approve: v.decision === "approve", note: v.note || null }));
+        return v.decision === "approve" ? "Application approved." : "Application rejected.";
+      }, { refresh: true })))),
+    past.length > 0 && card("Decided", past.map((x) => h("div", { class: "item" }, more(`${who(x.applicant_id).display_name || "Unnamed"} (${x.status})`, facts([...info(x), ["Decided", utc(x.reviewed_at)], ["Note", x.review_note]]))))),
+  ] };
+}
+async function adminAccounts(me) {
+  const list = await run(db.rpc("admin_accounts"));
+  const act = (label, fn, args, ok, opts) => form([], label, async () => { await run(db.rpc(fn, args)); return ok; }, { refresh: true, ...opts });
+  return { title: "Accounts", body: card(null, list.map((x) => h("article", { class: "item" },
+    h("div", { class: "row between" }, h("div", {}, h("h3", {}, x.display_name || "Unnamed"), p("small muted pre", `${x.email}, joined ${utc(x.created_at)}`)), h("span", { class: "row" }, badge("", x.role), badge(x.status, x.status))),
+    x.id === me.id ? p("small muted", "This is you. Another administrator must change this account.") : more("Manage",
+      x.status === "approved" && h("div", { class: "two" },
+        form([{ label: "Role", name: "role", options: { investigator: "Investigator", admin: "Administrator" }, value: x.role }], "Change role", async (v) => { await run(db.rpc("set_user_role", { target: x.id, new_role: v.role })); return "Role changed."; }, { plain: true, confirm: "Change this role?", refresh: true }),
+        act("Suspend account", "set_account_suspended", { target: x.id, suspend: true }, "Account suspended.", { danger: true, confirm: "They lose access at once." })),
+      x.status === "suspended" && act("Reactivate", "set_account_suspended", { target: x.id, suspend: false }, "Account reactivated.", { plain: true }),
+      x.status === "rejected" && act("Let them apply again", "reopen_application", { target: x.id }, "They can apply again.", { plain: true }),
+      x.status === "pending" && p("small muted", "Decide this in Applications once they have applied."))))) };
+}
+async function adminAudit(me, page) {
+  const n = Math.max(1, parseInt(page) || 1);
+  const [accounts, events] = await Promise.all([run(db.rpc("admin_accounts")), run(db.from("audit_logs").select("*").order("occurred_at", { ascending: false }).range((n - 1) * 50, n * 50))]);
+  return { title: "Audit log", note: "Shows who did what and when. Case content and phone numbers are not recorded here.", body: card(null, auditTable(events.slice(0, 50), accounts), h("div", { class: "row" }, n > 1 && a(`#/admin/audit/${n - 1}`, "Newer", "btn"), events.length > 50 && a(`#/admin/audit/${n + 1}`, "Older", "btn"))) };
+}
+
+// ------------------------------------------------------------ investigator pages
+const caseRows = (list, me) => h("ul", { class: "list" }, list.map((c) => h("li", { class: "row between" }, h("div", {}, a(`#/cases/${c.id}`, c.title), p("small muted mono", c.reference)), h("span", { class: "small muted" }, CASE[c.status] + (c.owner_id === me.id ? "" : ", shared with you")))));
+async function dashboard(me) {
+  const [list, active, waiting] = await Promise.all([run(db.from("investigations").select("*").order("updated_at", { ascending: false }).limit(5)), run(db.from("investigations").select("id", { count: "exact", head: true }).neq("status", "closed")), run(db.from("findings").select("id", { count: "exact", head: true }).eq("review", "unreviewed"))]);
+  return { title: "Dashboard", actions: [a("#/phone", "Analyze a number", "btn"), a("#/new", "New case", "btn primary")], body: [
+    !me.mfa_enabled && p("small warn", "Two-factor sign-in is off. ", a("#/settings", "Turn it on in Settings"), "."),
+    p("muted", `${active ?? 0} active cases, ${waiting ?? 0} findings waiting for review`),
+    card("Recently updated", list.length ? caseRows(list, me) : p("small muted", "No cases yet. Create one to start recording findings."))] };
+}
+async function cases(me) {
+  const all = await run(db.from("investigations").select("*").order("updated_at", { ascending: false }));
+  const out = h("div"), q = field({ label: "Search", name: "q", type: "search" }), s = field({ label: "Status", name: "s", options: CASE, empty: "All" });
+  const draw = () => {
+    const t = q.querySelector("input").value.trim().toLowerCase(), st = s.querySelector("select").value;
+    const hit = all.filter((c) => (!st || c.status === st) && `${c.reference} ${c.title} ${c.purpose}`.toLowerCase().includes(t));
+    out.replaceChildren(hit.length ? caseRows(hit, me) : p("small muted", all.length ? "No cases match." : "You have no cases yet."));
+  };
+  q.addEventListener("input", draw); s.addEventListener("change", draw); draw();
+  return { title: "Cases", actions: a("#/new", "New case", "btn primary"), body: card(null, h("div", { class: "two" }, q, s), out) };
+}
+const caseFields = (c = {}) => [{ label: "Title", name: "title", value: c.title, required: true, min: 3, max: 160, hint: "Avoid names of private people." }, { label: "Purpose", name: "purpose", type: "area", value: c.purpose, required: true, min: 10, max: 2000, hint: "Why this work is authorized and needed." }, { label: "Scope", name: "scope", type: "area", value: c.scope, max: 4000, hint: "What is and is not included. Optional." }];
+const newCase = () => ({ title: "New case", note: "Only you can see it until you add collaborators.", body: h("div", { style: "max-width:42rem" }, card(null, form(caseFields(), "Create case", async (v) => {
+  need(v.title, "Title", 3); need(v.purpose, "Purpose", 10);
+  go(`#/cases/${(await run(db.from("investigations").insert(v).select("id").single())).id}`);
+}))) });
+
+// Everything here comes from numbering-plan tables inside the page. The number is not sent to a lookup service.
+const lib = window.libphonenumber, regions = new Intl.DisplayNames(["en"], { type: "region" });
+const TYPES = { MOBILE: "Mobile", FIXED_LINE: "Fixed line", FIXED_LINE_OR_MOBILE: "Fixed line or mobile", TOLL_FREE: "Toll-free", PREMIUM_RATE: "Premium rate", SHARED_COST: "Shared cost", VOIP: "VoIP", PERSONAL_NUMBER: "Personal number", PAGER: "Pager", UAN: "Company number (UAN)", VOICEMAIL: "Voicemail" };
+async function phone(me, wanted) {
+  const list = await run(db.from("investigations").select("id, reference, title").neq("status", "closed").order("updated_at", { ascending: false }));
+  const countries = lib.getCountries().map((c) => [c, `${regions.of(c) || c} (+${lib.getCountryCallingCode(c)})`]).sort((x, y) => x[1].localeCompare(y[1]));
+  const out = h("div", { class: "stack" }, p("small muted", "The analysis will appear here."));
+  return { title: "Phone analysis", note: "Reads public numbering-plan rules on this page. The number is not sent to any lookup service.", body: h("div", { class: "two" },
+    card(null, form([{ label: "Phone number", name: "number", type: "tel", auto: "off", required: true, max: 40, placeholder: "+92..." }, { label: "Country", name: "country", options: countries, empty: "Included in the number", hint: "Needed only if the number has no country code." },
+      { label: "Save to case", name: "case_id", options: list.map((c) => [c.id, `${c.reference}: ${c.title}`]), empty: "Do not save", value: list.some((c) => c.id === wanted) ? wanted : "" },
+      { label: "Purpose", name: "purpose", auto: "off", required: true, min: 10, max: 500, hint: "Kept in the activity log. Do not type names or numbers here." }, { label: "Notes", name: "notes", type: "area", max: 4000, hint: "Saved only if you choose a case." }], "Analyze", async (v) => {
+      need(v.purpose, "Purpose", 10);
+      out.replaceChildren(p("small muted", "The analysis will appear here."));
+      const n = lib.parsePhoneNumberFromString(v.number, v.country || undefined);
+      if (!n) throw stop("That could not be read as a phone number. Add the country code or choose a country.");
+      await log("phone_analysis", v.case_id, v.purpose);
+      const type = TYPES[n.getType()] || null, valid = n.isValid();
+      out.replaceChildren(facts([["Valid number", valid ? "Yes, it matches the numbering plan" : n.isPossible() ? "No, the length is possible but the number range is not valid" : "No"], ["E.164 format", n.number], ["International format", n.formatInternational()], ["National format", n.formatNational()], ["Country calling code", "+" + n.countryCallingCode], ["Numbering region", n.country && regions.of(n.country)], ["Number type", type], ["Carrier", "Not checked. This needs an authorized carrier service."], ["Owner and location", "Not available. Number data cannot show this."]]));
+      if (!v.case_id) return "Analysis finished. Nothing was saved.";
+      try {
+        await run(db.from("investigation_subjects").insert({ investigation_id: v.case_id, kind: "phone_number", label: n.formatInternational(), e164: n.number, region_code: n.country || null, calling_code: n.countryCallingCode, number_type: type, is_valid_number: valid, purpose: v.purpose, notes: v.notes }));
+      } catch (e) { throw stop("Analysis finished, but it was not saved. " + (e.message.includes("already exists") ? "This number is already in that case." : e.friendly)); }
+      out.append(a(`#/cases/${v.case_id}`, "Open the case", "small"));
+      return "Analysis finished and saved to the case.";
+    })), card("Result", out, p("hint", DISCLAIMER))) };
+}
+
+// ------------------------------------------------------------ one case
+async function loadCase(me, id) {
+  if (!/^[0-9a-f-]{36}$/.test(id)) return null;
+  const c = await run(db.from("investigations").select("*").eq("id", id).maybeSingle());
+  if (!c) return null;
+  const all = (t, asc) => run(db.from(t).select("*").eq("investigation_id", id).order("created_at", { ascending: !!asc }));
+  const [team, subjects, findings, ev, reviews, nodes, links] = await Promise.all([run(db.rpc("case_team", { case_id: id })), all("investigation_subjects", 1), all("findings"), all("evidence"), all("evidence_reviews"), all("graph_nodes", 1), all("graph_relationships", 1)]);
+  const role = team.find((m) => m.user_id === me.id)?.role || "viewer", replaced = new Set(ev.map((e) => e.supersedes_id));
+  const evidence = ev.map((e) => { const mine = reviews.filter((r) => r.evidence_id === e.id); return { ...e, reviews: mine, current: mine[0]?.review || e.review, replaced: replaced.has(e.id) }; });
+  return { me, id, c, team, role, owner: role === "owner", edit: role !== "viewer" && c.status !== "closed", subjects, findings, evidence, nodes, links, name: (u) => team.find((m) => m.user_id === u)?.display_name || (u ? "Former member" : "System") };
+}
+async function casePage(me, id, tab = "") {
+  const k = await loadCase(me, id);
+  if (!k) return { title: "Not found", body: p("muted", "This case does not exist, or you do not have access to it.") };
+  const view = { "": overview, findings: findingsTab, evidence: evidenceTab, graph: graphTab, report: reportTab }[tab] || overview;
+  return { title: k.c.title, note: h("span", { class: "mono" }, k.c.reference), actions: [badge(k.c.status, CASE[k.c.status]), badge("", k.role)], body: [
+    h("nav", { class: "tabs", "aria-label": "Case sections" }, [["", "Overview"], ["findings", "Findings"], ["evidence", "Evidence"], ["graph", "Graph"], ["report", "Report"]].map(([t, n]) => h("a", { href: `#/cases/${id}${t && "/" + t}`, "aria-current": t === tab ? "page" : null }, n))),
+    k.c.status === "closed" && p("small warn noprint", "This case is closed, so its records are read-only. The owner can reopen it."), await view(k)] };
+}
+async function overview(k) {
+  const { c, id } = k, events = await run(db.from("audit_logs").select("*").eq("investigation_id", id).order("occurred_at", { ascending: false }).limit(25));
+  return h("div", { class: "two main-side" }, h("div", { class: "stack" },
+    card("Case details", facts([["Purpose", c.purpose], ["Scope", c.scope], ["Notes", c.notes], ["Created", utc(c.created_at)], ["Updated", utc(c.updated_at)], c.closed_at && ["Closed", utc(c.closed_at)]]),
+      k.owner && more("Edit case or change status", form([...caseFields(c), { label: "Status", name: "status", options: CASE, value: c.status }, { label: "Notes", name: "notes", type: "area", rows: 5, max: 20000, value: c.notes }], "Save case", (v) => { need(v.title, "Title", 3); need(v.purpose, "Purpose", 10); return change(db.from("investigations").update(v).eq("id", id), "Case saved."); }, { refresh: true }))),
+    card("Subjects", !k.subjects.length && p("small muted", "No subjects yet. Add an organization or website here, or save a phone analysis."),
+      k.subjects.map((s) => h("div", { class: "item" }, h("div", { class: "row between" }, h("h3", {}, s.label), badge("", KIND[s.kind])),
+        s.e164 && facts([["E.164", s.e164], ["Valid format", s.is_valid_number ? "Yes" : "No"], ["Numbering region", s.region_code], ["Number type", s.number_type], ["Carrier", "Not checked"], ["Purpose", s.purpose]]), s.notes && p("small pre", s.notes),
+        k.edit && form([], "Remove", () => change(db.from("investigation_subjects").delete().eq("id", s.id), "Subject removed."), { plain: true, confirm: "Remove this subject?", refresh: true }))),
+      k.subjects.some((s) => s.e164) && p("hint", DISCLAIMER),
+      k.edit && [h("div", {}, a(`#/phone/${id}`, "Analyze a phone number", "btn")), more("Add an organization or website", form([{ label: "Type", name: "kind", options: { organization: "Organization", website: "Website" } }, { label: "Name or address", name: "label", required: true, max: 160 }, { label: "Notes", name: "notes", type: "area", max: 4000 }], "Add subject", (v) => { need(v.label, "Name"); return change(db.from("investigation_subjects").insert({ investigation_id: id, ...v }), "Subject added."); }, { refresh: true }))])),
+  h("div", { class: "stack" },
+    card("Team", h("ul", { class: "list small" }, k.team.map((m) => h("li", { class: "row between" }, `${m.display_name || "Unnamed"} (${m.role})`, k.owner && m.role !== "owner" && form([], "Remove", () => change(db.from("investigation_members").delete().eq("investigation_id", id).eq("user_id", m.user_id), "Collaborator removed."), { plain: true, confirm: "Remove access?", refresh: true })))),
+      k.owner && more("Add a collaborator or change their role", form([{ label: "Their account email", name: "email", type: "email", required: true }, { label: "Role", name: "role", options: { viewer: "Viewer: can read", editor: "Editor: can add and change records" } }], "Save collaborator", async (v) => { await run(db.rpc("add_member", { case_id: id, member_email: v.email, member_role: v.role })); return "Collaborator saved."; }, { refresh: true }))),
+    card("Activity", h("ol", { class: "list small" }, events.map((e) => h("li", {}, `${k.name(e.actor_id)} ${describe(e)}`, p("muted", utc(e.occurred_at)))))),
+    k.owner && c.status === "closed" && card("Delete permanently", p("small muted", "Removes the case, findings, evidence records and graph. This cannot be undone. The activity log is kept."), form([{ label: `Type ${c.reference} to confirm`, name: "reference", auto: "off", required: true }], "Delete case", async (v) => {
+      if (v.reference !== c.reference) throw stop("The case reference does not match.");
+      await run(db.rpc("delete_closed_case", { case_id: id })); go("#/cases");
+    }, { danger: true, confirm: "Delete everything in this case?" }))));
+}
+function findingForm(k, f) {
+  return form([{ label: "Source title or organization", name: "source_title", value: f?.source_title, required: true, max: 300 }, { label: "Exact web address", name: "source_url", type: "url", value: f?.source_url, required: true, max: 2048, placeholder: "https://" },
+    { label: "Accessed at (UTC)", name: "accessed_at", type: "datetime-local", value: f && localUtc(f.accessed_at), hint: "Leave empty for now." }, { label: "Summary in your own words", name: "summary", type: "area", value: f?.summary, required: true, max: 4000, hint: "Stick to what the source says. Leave out unrelated personal details." },
+    { label: "Source type", name: "category", options: CATEGORY, value: f?.category }, { label: "What kind of claim", name: "claim", options: CLAIM, value: f?.claim || "unconfirmed" }, { label: "Review status", name: "review", options: REVIEW, value: f?.review || "unreviewed" }, { label: "Notes", name: "notes", type: "area", value: f?.notes, max: 8000 }],
+  f ? "Save changes" : "Add finding", (v) => {
+    need(v.source_title, "Source"); need(v.summary, "Summary"); webUrl(v.source_url); v.accessed_at = utcTime(v.accessed_at);
+    return f ? change(db.from("findings").update(v).eq("id", f.id), "Finding updated.") : change(db.from("findings").insert({ investigation_id: k.id, ...v }), "Finding added.");
+  }, { refresh: true });
+}
+const findingsTab = (k) => h("div", { class: "stack" }, k.edit && card(null, more("Add a public-source finding", findingForm(k))),
+  card(`Findings (${k.findings.length})`, !k.findings.length && p("small muted", "No findings recorded."), k.findings.map((f) => h("article", { class: "item" },
+    h("div", { class: "row between" }, h("h3", {}, f.source_title), h("span", { class: "row" }, badge(f.claim, CLAIM[f.claim]), badge(f.review, REVIEW[f.review]))), p("small pre", f.summary), link(f.source_url),
+    facts([["Source type", CATEGORY[f.category]], ["Accessed", utc(f.accessed_at)], ["Recorded by", k.name(f.created_by)], f.notes && ["Notes", f.notes]]), k.edit && more("Edit", findingForm(k, f))))));
+
+const evidenceTab = (k) => h("div", { class: "stack" },
+  k.edit && card(null, more("Record evidence", form([{ label: "Title", name: "title", required: true, max: 300 }, { label: "Web address", name: "source_url", type: "url", required: true, max: 2048, placeholder: "https://" }, { label: "Description", name: "description", type: "area", max: 4000 }, { label: "Collected at (UTC)", name: "collected_at", type: "datetime-local", hint: "Leave empty for now." },
+    { label: "Corrects an earlier item", name: "supersedes_id", options: k.evidence.filter((e) => !e.replaced).map((e) => [e.id, `${e.title} (version ${e.version})`]), empty: "No, this is new", hint: "The earlier version is kept." }, { label: "Notes", name: "notes", type: "area", max: 8000 }], "Add evidence", (v) => {
+    need(v.title, "Title"); webUrl(v.source_url); v.collected_at = utcTime(v.collected_at); v.supersedes_id = v.supersedes_id || null;
+    return change(db.from("evidence").insert({ investigation_id: k.id, ...v }), "Evidence added.");
+  }, { refresh: true }))),
+  card(`Evidence (${k.evidence.length})`, p("small muted", "Items cannot be edited, only corrected with a new version. File uploads are not part of this one-file version."), k.evidence.map((e) => h("article", { class: "item" },
+    h("div", { class: "row between" }, h("h3", {}, e.title), h("span", { class: "row" }, badge("", "Version " + e.version), e.replaced && badge("disputed", "Replaced by a newer version"), badge(e.current, REVIEW[e.current]))), e.description && p("small pre", e.description), e.source_url && link(e.source_url),
+    facts([["Evidence ID", e.id], ["Collected", utc(e.collected_at)], ["Collected by", k.name(e.collected_by)], e.sha256 && ["SHA-256", e.sha256], e.notes && ["Notes", e.notes]]),
+    e.reviews.length > 0 && h("ul", { class: "list small muted" }, e.reviews.map((r) => h("li", {}, `${utc(r.created_at)}: ${k.name(r.reviewed_by)} marked it ${REVIEW[r.review].toLowerCase()}${r.note ? ". " + r.note : ""}`))),
+    k.edit && more("Add a review", form([{ label: "Review status", name: "review", options: REVIEW, value: e.current }, { label: "Note", name: "note", type: "area", max: 2000 }], "Save review", (v) => change(db.from("evidence_reviews").insert({ investigation_id: k.id, evidence_id: e.id, ...v }), "Review added."), { refresh: true }))))));
+
+const COLOR = { confirmed: "#5fd6a4", reported: "#f2c265", hypothetical: "#b3a0ff" };
+function drawGraph(k) {
+  const NS = "http://www.w3.org/2000/svg", s = (t, at, ...kids) => { const e = document.createElementNS(NS, t); for (const x in at) e.setAttribute(x, at[x]); e.append(...kids); return e; };
+  const minX = Math.min(...k.nodes.map((n) => n.pos_x)), minY = Math.min(...k.nodes.map((n) => n.pos_y));
+  const pos = new Map(k.nodes.map((n) => [n.id, { x: n.pos_x - minX + 24, y: n.pos_y - minY + 24 }])), els = new Map();
+  const svg = s("svg", {}), box = h("div", { class: "graph" }, svg);
+  const lines = () => {
+    const w = Math.max(box.clientWidth, ...[...pos.values()].map((q) => q.x + 230)), ht = Math.max(box.clientHeight - 4, ...[...pos.values()].map((q) => q.y + 110));
+    svg.setAttribute("width", w); svg.setAttribute("height", ht);
+    svg.replaceChildren(s("defs", {}, ...Object.entries(COLOR).map(([n, c]) => s("marker", { id: "m-" + n, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, s("path", { d: "M0 0L10 5L0 10z", fill: c })))),
+      ...k.links.flatMap((l) => {
+        const A = els.get(l.source_node_id), B = els.get(l.target_node_id);
+        if (!A || !B) return [];
+        const a1 = pos.get(l.source_node_id), b1 = pos.get(l.target_node_id), ca = { x: a1.x + A.offsetWidth / 2, y: a1.y + A.offsetHeight / 2 }, cb = { x: b1.x + B.offsetWidth / 2, y: b1.y + B.offsetHeight / 2 };
+        const edge = (from, to, el) => { const dx = to.x - from.x, dy = to.y - from.y, t = Math.min(dx ? (el.offsetWidth / 2 + 3) / Math.abs(dx) : 9, dy ? (el.offsetHeight / 2 + 3) / Math.abs(dy) : 9, .5); return { x: from.x + dx * t, y: from.y + dy * t }; };
+        const u = edge(ca, cb, A), v = edge(cb, ca, B), text = l.description.length > 22 ? l.description.slice(0, 20) + "..." : l.description;
+        return [s("line", { x1: u.x, y1: u.y, x2: v.x, y2: v.y, stroke: COLOR[l.status], "stroke-width": 2, "marker-end": `url(#m-${l.status})`, ...(l.status === "hypothetical" ? { "stroke-dasharray": "6 5" } : {}) }),
+          s("text", { x: (u.x + v.x) / 2, y: (u.y + v.y) / 2 - 8, fill: "#e6ebf5", "font-size": 12, "text-anchor": "middle" }, text)];
+      }));
+  };
+  for (const n of k.nodes) {
+    const q = pos.get(n.id), el = h("div", { class: "node" + (k.edit ? " move" : "") }, h("span", {}, KIND[n.kind]), n.label);
+    const place = () => { el.style.left = q.x + "px"; el.style.top = q.y + "px"; };
+    place(); els.set(n.id, el); box.append(el);
+    if (k.edit) el.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); el.setPointerCapture(e.pointerId);
+      const sx = e.clientX - q.x, sy = e.clientY - q.y; let moved = false;
+      const move = (m) => { moved = true; q.x = Math.max(0, m.clientX - sx); q.y = Math.max(0, m.clientY - sy); place(); lines(); };
+      el.addEventListener("pointermove", move);
+      el.addEventListener("lostpointercapture", () => { el.removeEventListener("pointermove", move); if (moved) change(db.from("graph_nodes").update({ pos_x: q.x + minX - 24, pos_y: q.y + minY - 24 }).eq("id", n.id)).catch(() => {}); }, { once: true });
+    });
+  }
+  requestAnimationFrame(lines);
+  return box;
+}
+function graphTab(k) {
+  const used = new Set(k.nodes.flatMap((n) => [n.subject_id, n.finding_id, n.evidence_id]));
+  const support = [...k.findings.map((f) => ["finding:" + f.id, "Finding: " + f.source_title]), ...k.evidence.map((e) => ["evidence:" + e.id, `Evidence: ${e.title} (version ${e.version})`])];
+  const addable = [...(k.nodes.some((n) => n.kind === "case") ? [] : [["case:x", "Case: " + k.c.reference]]), ...k.subjects.filter((s) => !used.has(s.id)).map((s) => ["subject:" + s.id, `${KIND[s.kind]}: ${s.label}`]), ...support.filter(([v]) => !used.has(v.split(":")[1]))];
+  const nodeOpts = k.nodes.map((n) => [n.id, `${KIND[n.kind]}: ${n.label}`]), nodeName = (id) => k.nodes.find((n) => n.id === id)?.label || "Removed item";
+  const cite = (v) => { const [t, r] = v.split(":"); if (!r) throw stop("Choose a supporting record."); return { finding_id: t === "finding" ? r : null, evidence_id: t === "evidence" ? r : null }; };
+  const cited = (l) => (l.evidence_id ? "evidence:" + l.evidence_id : "finding:" + l.finding_id);
+  const linkFields = (l) => [{ label: "Description", name: "description", value: l?.description, required: true, min: 3, max: 500, placeholder: "Number is listed on this website" }, { label: "How certain", name: "status", options: REL, value: l?.status || "hypothetical" }, { label: "Supported by", name: "support", options: support, empty: l ? null : "Choose", required: true, value: l && cited(l) }];
+  return h("div", { class: "stack" },
+    card(null, k.nodes.length ? drawGraph(k) : p("small muted", "The graph is empty. Add an item from this case to begin."), p("small muted", "Green is confirmed, yellow is reported, dashed violet is hypothetical. A line is a recorded claim, not proof of ownership or wrongdoing.")),
+    k.edit && h("div", { class: "two" },
+      card("Add an item", addable.length ? form([{ label: "Item from this case", name: "item", options: addable }], "Add to graph", (v) => {
+        const [t, r] = v.item.split(":"), n = k.nodes.length, row = { investigation_id: k.id, pos_x: 40 + (n % 3) * 380, pos_y: 40 + Math.floor(n / 3) * 130 };
+        const src = t === "subject" ? k.subjects.find((x) => x.id === r) : t === "finding" ? k.findings.find((x) => x.id === r) : k.evidence.find((x) => x.id === r);
+        return change(db.from("graph_nodes").insert(t === "case" ? { ...row, kind: "case", label: k.c.reference } : { ...row, kind: t === "subject" ? src.kind : t, label: (src.label || src.source_title || src.title).slice(0, 160), [t + "_id"]: r }), "Added to the graph.");
+      }, { refresh: true }) : p("small muted", "Everything in this case is already on the graph.")),
+      card("Add a relationship", k.nodes.length < 2 || !support.length ? p("small muted", "You need two items on the graph and at least one finding or evidence record to support the relationship.") : form([{ label: "From", name: "source_node_id", options: nodeOpts, empty: "Choose", required: true }, { label: "To", name: "target_node_id", options: nodeOpts, empty: "Choose", required: true }, ...linkFields()], "Add relationship", ({ support: r, ...v }) => {
+        if (v.source_node_id === v.target_node_id) throw stop("Choose two different items.");
+        need(v.description, "Description", 3);
+        return change(db.from("graph_relationships").insert({ investigation_id: k.id, ...v, ...cite(r) }), "Relationship added.");
+      }, { refresh: true }))),
+    card(`Relationships (${k.links.length})`, !k.links.length && p("small muted", "None recorded."), k.links.map((l) => h("article", { class: "item" }, p("pre", h("strong", {}, nodeName(l.source_node_id)), " to ", h("strong", {}, nodeName(l.target_node_id))), p("small pre", l.description), p("small muted", `${REL[l.status]}. ${support.find(([v]) => v === cited(l))?.[1] || ""}`),
+      k.edit && more("Edit or remove", h("div", { class: "stack" }, form(linkFields(l), "Save relationship", ({ support: r, ...v }) => change(db.from("graph_relationships").update({ ...v, ...cite(r) }).eq("id", l.id), "Relationship updated."), { refresh: true }), form([], "Remove relationship", () => change(db.from("graph_relationships").delete().eq("id", l.id), "Relationship removed."), { danger: true, confirm: "Remove it?", refresh: true })))))),
+    k.edit && k.nodes.length > 0 && card(null, more("Remove items from the graph", h("ul", { class: "list small" }, k.nodes.map((n) => h("li", { class: "row between" }, `${KIND[n.kind]}: ${n.label}`, form([], "Remove", () => change(db.from("graph_nodes").delete().eq("id", n.id), "Removed from the graph."), { plain: true, confirm: "Its relationships go too.", refresh: true })))))));
+}
+function reportTab(k) {
+  const { c } = k, F = new Map(k.findings.map((f, i) => [f.id, "F" + (i + 1)])), E = new Map(k.evidence.map((e, i) => [e.id, "E" + (i + 1)]));
+  const node = (id) => { const n = k.nodes.find((x) => x.id === id); return n ? `${KIND[n.kind]}: ${n.label}` : "Removed item"; };
+  const phones = k.subjects.filter((s) => s.e164), others = k.subjects.filter((s) => !s.e164), rec = (...x) => h("div", { class: "rec" }, ...x), none = (l, t) => !l.length && p("", t);
+  return h("div", { class: "stack" },
+    h("div", { class: "card noprint" }, p("small muted", "Check the notes below for unnecessary personal details before sharing. To get a PDF, choose \"Save as PDF\" as the printer."), form([], "Print or save as PDF", async () => { await log("report_exported", k.id); const t = document.title; document.title = `${c.reference}-report`; window.print(); document.title = t; })),
+    h("article", { class: "paper" }, p("brand", "PHONE TRACE"), h("h1", {}, c.title),
+      facts([["Case reference", c.reference], ["Status", CASE[c.status]], ["Report date", utc(new Date())], ["Prepared by", k.me.display_name], ["Case opened", utc(c.created_at)]]),
+      h("h2", {}, "Purpose and scope"), facts([["Purpose", c.purpose], ["Scope", c.scope]]),
+      h("h2", {}, "Phone number metadata"), none(phones, "No phone numbers recorded."), phones.map((s) => rec(h("strong", {}, s.label), facts([["E.164", s.e164], ["Valid format", s.is_valid_number ? "Yes" : "No"], ["Numbering region", s.region_code], ["Number type", s.number_type], ["Carrier", "Not checked"], ["Analyzed", utc(s.created_at)], s.notes && ["Notes", s.notes]]))),
+      others.length > 0 && [h("h3", {}, "Organizations and websites"), facts(others.map((o) => [KIND[o.kind], o.notes ? `${o.label}. ${o.notes}` : o.label]))],
+      h("h2", {}, "Public-source findings"), none(k.findings, "No findings recorded."), Object.keys(CLAIM).map((t) => { const l = k.findings.filter((f) => f.claim === t); return l.length > 0 && [h("h3", {}, CLAIM[t]), l.map((f) => rec(h("strong", {}, `${F.get(f.id)}. ${f.source_title}`), p("pre", f.summary), facts([["Review status", REVIEW[f.review]], ["Source type", CATEGORY[f.category]], ["Source", f.source_url], ["Accessed", utc(f.accessed_at)], f.notes && ["Investigator notes", f.notes]])))]; }),
+      h("h2", {}, "Evidence register"), none(k.evidence, "No evidence recorded."), k.evidence.map((e) => rec(h("strong", {}, `${E.get(e.id)}. ${e.title} (version ${e.version}${e.replaced ? ", replaced" : ""})`), e.description && p("pre", e.description), facts([["Evidence ID", e.id], ["Review status", REVIEW[e.current]], ["Collected", `${utc(e.collected_at)} by ${k.name(e.collected_by)}`], ["Source", e.source_url], e.sha256 && ["SHA-256", e.sha256], e.notes && ["Investigator notes", e.notes]]))),
+      h("h2", {}, "Relationships"), none(k.links, "No relationships recorded."), k.links.map((l) => rec(h("strong", {}, `${REL[l.status]}: ${l.description}`), facts([["From", node(l.source_node_id)], ["To", node(l.target_node_id)], ["Supported by", [F.get(l.finding_id), E.get(l.evidence_id)].filter(Boolean).join(", ")]]))),
+      c.notes && [h("h2", {}, "Investigator notes"), p("pre", c.notes)],
+      h("div", { class: "note rec" }, h("strong", {}, "Limitations"), p("", DISCLAIMER + " Carrier, owner and location were not checked. Allegations and hypotheses in this report are not established facts.")), p("small", `${c.reference}. Confidential. For authorized recipients only.`)));
+}
+
+// ------------------------------------------------------------ navigation
+let turn = 0, recovering = false;
+const go = (hash) => { if (location.hash === hash) render(); else location.hash = hash; };
+const homeFor = (m) => (m.mfa_needed ? "#/verify" : m.status !== "approved" ? "#/pending" : m.role === "admin" ? "#/admin" : "#/dashboard");
+const PUBLIC = { "": landing, login, register, forgot, rules };
+const ADMIN = { "": admin, applications: adminApplications, accounts: adminAccounts, audit: adminAudit };
+const WORK = { dashboard, cases: (me, id, tab) => (id ? casePage(me, id, tab) : cases(me)), new: newCase, phone };
+
+async function route() {
+  const [top = "", ...rest] = location.hash.replace(/^#\/?/, "").split("/");
+  const { data } = await db.auth.getSession(), user = data.session?.user;
+  if (Object.hasOwn(PUBLIC, top) && (!user || top === "rules")) return { page: PUBLIC[top]() };
+  if (!user) return { to: "#/login" };
+  const access = await run(db.rpc("my_access"));
+  if (!access) { await db.auth.signOut({ scope: "local" }); return { to: "#/login" }; }
+  const me = { ...access, id: user.id, email: user.email };
+  if (me.mfa_needed) return top === "verify" ? { page: verify() } : { to: "#/verify" };
+  if (top === "reset") return recovering ? { page: reset() } : { to: "#/settings" };
+  if (top === "settings") return { me, page: settings(me) };
+  const ok = me.status === "approved";
+  if (top === "pending" && !ok) return { me, page: await pending(me) };
+  if (top === "admin" && ok && me.role === "admin" && Object.hasOwn(ADMIN, rest[0] || "")) return { me, page: await ADMIN[rest[0] || ""](me, rest[1]) };
+  if (Object.hasOwn(WORK, top) && ok && me.role === "investigator") return { me, page: await WORK[top](me, ...rest) };
+  return { to: homeFor(me) };
+}
+function menu(me) {
+  const items = me.status !== "approved" ? [["#/pending", "Application"]] : me.role === "admin" ? [["#/admin", "Overview"], ["#/admin/applications", "Applications"], ["#/admin/accounts", "Accounts"], ["#/admin/audit", "Audit log"]] : [["#/dashboard", "Dashboard"], ["#/cases", "Cases"], ["#/phone", "Phone analysis"]];
+  const mark = logo(); mark.href = "#/home";
+  return h("header", {}, h("div", { class: "wrap" }, mark, h("nav", { "aria-label": "Main" }, [...items, ["#/settings", "Settings"]].map(([u, t]) => h("a", { href: u, "aria-current": location.hash === u ? "page" : null }, t))), h("div", { class: "end" }, h("span", { class: "muted" }, me.display_name || "Account"), h("button", { class: "btn", onclick: signOut }, "Sign out"))));
+}
+async function render(message) {
+  const mine = ++turn, keep = message ? scrollY : 0;
+  let r;
+  try { r = await route(); } catch (e) {
+    if (mine !== turn) return;
+    if (!e.friendly) console.error(e);
+    app.replaceChildren(h("main", { class: "wrap" }, h("h1", { tabindex: "-1" }, "This page could not be loaded"), p("muted", e.friendly || "Please try again."), h("div", { class: "row" }, h("button", { class: "btn primary", onclick: () => render() }, "Try again"), h("button", { class: "btn", onclick: signOut }, "Sign out"))));
+    return;
+  }
+  if (mine !== turn) return;
+  if (r.to) return go(r.to);
+  const { page, me } = r, flash = message && p("small good", message);
+  if (flash) flash.setAttribute("role", "status");
+  document.title = page.title && !location.hash.startsWith("#/cases/") ? `${page.title} | PHONE TRACE` : "PHONE TRACE";
+  app.replaceChildren(...[me && menu(me), h("main", { class: "wrap" }, me && h("div", { class: "row between noprint" }, h("div", {}, h("h1", { tabindex: "-1" }, page.title), page.note && p("small muted", page.note)), h("div", { class: "row" }, page.actions)), flash, page.body)].filter(Boolean));
+  scrollTo(0, keep);
+  if (!message) app.querySelector("h1")?.focus({ preventScroll: true });
+}
+
+// ------------------------------------------------------------ start
+const problem = (title, ...k) => app.replaceChildren(h("main", { class: "wrap" }, logo(), card(title, ...k)));
+if (window.top !== window.self) return problem("Open this page directly", p("", "For safety, PHONE TRACE does not run inside another website."));
+if (!window.supabase || !lib) return problem("Something did not load", p("", "Check your internet connection and refresh the page."));
+if (KEY.startsWith("sb_secret_") || KEY.startsWith("eyJ")) return problem("Wrong key", p("bad", "Take that key out of the file now. This page is public. If it was the secret key, delete it in Supabase and make a new one."), p("", "Use the key that starts with sb_publishable_."));
+if (!/^sb_publishable_\S{10,}$/.test(KEY)) return problem("One step left", p("", "Edit index.html on GitHub. Near the top, replace PASTE-YOUR-PUBLISHABLE-KEY-HERE with your key that starts with sb_publishable_."), p("muted small", "After saving, wait about a minute and refresh."));
+
+const failed = /[?&#]error(_code)?=/.test(location.search + location.hash);
+db = supabase.createClient(URL_, KEY, { auth: { flowType: "pkce", detectSessionInUrl: true } });
+db.auth.onAuthStateChange((event) => { if (event === "PASSWORD_RECOVERY") { recovering = true; setTimeout(() => go("#/reset"), 0); } });
+addEventListener("hashchange", () => render());
+db.auth.getSession().finally(() => {
+  if (location.search) history.replaceState(null, "", BASE + (failed ? "#/login" : location.hash));
+  render(failed ? "That link has expired. Sign in, or ask for a new link." : undefined);
+});
+})();
+</script>
+</body>
+</html>
